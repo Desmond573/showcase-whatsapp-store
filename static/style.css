@@ -9,7 +9,7 @@
 
 /* ORE'S pink identity */
 .topbar{background:#fffcfd;box-shadow:0 1px 0 var(--line)}
-.brand-logo{border-radius:10px}
+.brand-logo{border-radius:0}
 .hero h1 i{color:#c9658a}
 .hero-art{border-radius:24px;background:linear-gradient(145deg,#fde9ef,#f8d0dc)}
 .art-circle{background:radial-gradient(circle at 35% 30%,#fff 0,#fbe4ea 38%,#f3bccb 100%);box-shadow:0 18px 40px #c9658a33}
