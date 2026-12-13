@@ -1,6 +1,6 @@
-# WhatsApp Product Showcase
+# ORE’S — WhatsApp Product Showcase
 
-A Flask-powered multi-category product catalogue with a protected admin dashboard and WhatsApp order handoff. Customers do not need accounts.
+ORE’S is a Flask-powered multi-category product catalogue with a protected admin dashboard and WhatsApp order handoff. Customers do not need accounts.
 
 ## Run locally
 1. Install Python 3.10+.
