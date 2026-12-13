@@ -1,4 +1,4 @@
-const CART_KEY = "market_edit_cart";
+const CART_KEY = "ores_cart";
 let cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
 const money = n => "₦" + Number(n).toLocaleString("en-NG", {maximumFractionDigits:0});
 function persist(){localStorage.setItem(CART_KEY,JSON.stringify(cart));renderCart();}

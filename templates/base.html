@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{% block title %}The Market Edit{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<title>{% block title %}ORE’S | Sparkle, Glow &amp; Shine{% endblock %}</title><link rel="icon" href="{{ url_for('static', filename='images/favicon.png') }}"><meta name="theme-color" content="#fffcfd"><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
 <body><header class="topbar"><a class="brand" href="{{ url_for('index') }}"><img class="brand-logo" src="{{ url_for('static', filename='images/ores-logo.png') }}" alt="ORE’S — Sparkle, Glow & Shine"></a><nav><a href="{{ url_for('index') }}">Shop</a><a href="{{ url_for('admin_login') }}">Admin</a><button class="cart-trigger" onclick="toggleCart()">Bag <span id="cart-count">0</span></button></nav></header>
 <main class="page">{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flashes">{% for category,message in messages %}<p class="{{ category }}">{{ message }}</p>{% endfor %}</div>{% endif %}{% endwith %}{% block content %}{% endblock %}</main>
 <footer><span>ORE’S</span><span>Sparkle, Glow & Shine.</span></footer>
