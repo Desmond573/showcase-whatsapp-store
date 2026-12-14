@@ -9,10 +9,10 @@ ORE’S is a Flask-powered multi-category product catalogue with a protected adm
 4. Set a strong `SECRET_KEY`, `ADMIN_USERNAME`, and `ADMIN_PASSWORD` environment variable.
 5. Run `python app.py` and visit http://127.0.0.1:5000.
 
-For local testing, the defaults are `ores-store` / `Weston`. Change these before exposing the site publicly.
+On first visit to `/admin`, the app asks you to create the admin username and password. Optionally set `ADMIN_USERNAME` and `ADMIN_PASSWORD` environment variables to create the account automatically instead.
 
 ## Deploy to Render
-Push this folder to a GitHub repository and create a Render Web Service from it. Render can use `render.yaml`. Set `ADMIN_PASSWORD` to a strong unique password in Render's environment settings. Keep `SECRET_KEY` private. Set `WHATSAPP_NUMBER` to the seller's number in international format without `+` or spaces.
+Push this folder to a GitHub repository and create a Render Web Service from it. Render can use `render.yaml`. Open `/admin` right after the first deploy to create your admin login before anyone else does. Keep `SECRET_KEY` private. Set `WHATSAPP_NUMBER` to the seller's number in international format without `+` or spaces.
 
 SQLite is suitable for local development and a first prototype. For a persistent production deployment on Render, attach a persistent disk or switch `DATABASE_URL` to a managed PostgreSQL database. Uploaded local files also need persistent storage or an external image service such as Cloudinary because ephemeral deployments can lose them.
 

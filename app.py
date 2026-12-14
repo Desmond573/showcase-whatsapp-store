@@ -77,16 +77,30 @@ def admin_dashboard():
 
 @app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
+    first_run = Admin.query.first() is None
     if request.method == "POST":
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
-        admin = Admin.query.filter(db.func.lower(Admin.username) == username.lower()).first()
-        if admin and (check_password_hash(admin.password_hash, password) or check_password_hash(admin.password_hash, password.strip())):
-            session.clear()
-            session["admin_id"] = admin.id
-            return redirect(url_for("admin_dashboard"))
-        flash("Incorrect username or password.", "error")
-    return render_template("admin/login.html")
+        if first_run:
+            if len(username) < 3 or len(password) < 6:
+                flash("Choose a username (3+ characters) and a password (6+ characters).", "error")
+            elif password != request.form.get("confirm", ""):
+                flash("Passwords do not match.", "error")
+            else:
+                admin = Admin(username=username, password_hash=generate_password_hash(password))
+                db.session.add(admin)
+                db.session.commit()
+                session.clear()
+                session["admin_id"] = admin.id
+                return redirect(url_for("admin_dashboard"))
+        else:
+            admin = Admin.query.filter(db.func.lower(Admin.username) == username.lower()).first()
+            if admin and (check_password_hash(admin.password_hash, password) or check_password_hash(admin.password_hash, password.strip())):
+                session.clear()
+                session["admin_id"] = admin.id
+                return redirect(url_for("admin_dashboard"))
+            flash("Incorrect username or password.", "error")
+    return render_template("admin/login.html", first_run=first_run)
 
 @app.route("/admin/logout")
 def admin_logout():
@@ -181,15 +195,16 @@ def too_large(_):
 def initialize():
     with app.app_context():
         db.create_all()
-        username = os.environ.get("ADMIN_USERNAME", "ores-store")
-        password = os.environ.get("ADMIN_PASSWORD", "Weston")
-        admin = Admin.query.first()
-        if not admin:
-            db.session.add(Admin(username=username, password_hash=generate_password_hash(password)))
-        else:
-            admin.username = username
-            admin.password_hash = generate_password_hash(password)
-        db.session.commit()
+        env_user = os.environ.get("ADMIN_USERNAME")
+        env_pass = os.environ.get("ADMIN_PASSWORD")
+        if env_user and env_pass:
+            admin = Admin.query.first()
+            if not admin:
+                db.session.add(Admin(username=env_user, password_hash=generate_password_hash(env_pass)))
+            else:
+                admin.username = env_user
+                admin.password_hash = generate_password_hash(env_pass)
+            db.session.commit()
         if not Category.query.first():
             db.session.add_all([Category(name=n) for n in ["New arrivals", "Popular", "Accessories"]])
             db.session.commit()
