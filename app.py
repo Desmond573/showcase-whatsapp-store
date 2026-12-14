@@ -181,11 +181,15 @@ def too_large(_):
 def initialize():
     with app.app_context():
         db.create_all()
-        if not Admin.query.first():
-            username = os.environ.get("ADMIN_USERNAME", "admin")
-            password = os.environ.get("ADMIN_PASSWORD", "ChangeMe123!")
+        username = os.environ.get("ADMIN_USERNAME", "ores-store")
+        password = os.environ.get("ADMIN_PASSWORD", "Weston")
+        admin = Admin.query.first()
+        if not admin:
             db.session.add(Admin(username=username, password_hash=generate_password_hash(password)))
-            db.session.commit()
+        else:
+            admin.username = username
+            admin.password_hash = generate_password_hash(password)
+        db.session.commit()
         if not Category.query.first():
             db.session.add_all([Category(name=n) for n in ["New arrivals", "Popular", "Accessories"]])
             db.session.commit()

@@ -9,7 +9,7 @@ ORE’S is a Flask-powered multi-category product catalogue with a protected adm
 4. Set a strong `SECRET_KEY`, `ADMIN_USERNAME`, and `ADMIN_PASSWORD` environment variable.
 5. Run `python app.py` and visit http://127.0.0.1:5000.
 
-For local testing, the defaults are `admin` / `ChangeMe123!`. Change these before exposing the site publicly.
+For local testing, the defaults are `ores-store` / `Weston`. Change these before exposing the site publicly.
 
 ## Deploy to Render
 Push this folder to a GitHub repository and create a Render Web Service from it. Render can use `render.yaml`. Set `ADMIN_PASSWORD` to a strong unique password in Render's environment settings. Keep `SECRET_KEY` private. Set `WHATSAPP_NUMBER` to the seller's number in international format without `+` or spaces.
