@@ -80,8 +80,8 @@ def admin_login():
     if request.method == "POST":
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
-        admin = Admin.query.filter_by(username=username).first()
-        if admin and check_password_hash(admin.password_hash, password):
+        admin = Admin.query.filter(db.func.lower(Admin.username) == username.lower()).first()
+        if admin and (check_password_hash(admin.password_hash, password) or check_password_hash(admin.password_hash, password.strip())):
             session.clear()
             session["admin_id"] = admin.id
             return redirect(url_for("admin_dashboard"))
